@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, MapPin, Copy, CheckCircle2, Send, Loader2, Rocket, ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import SocialCard from '../components/SocialCard';
-import Quote from '../components/Quote';
 
 // Formspree form ID (free at https://formspree.io). Put VITE_FORMSPREE_ID=xxxxxxx in a .env file.
 // Without it, the form opens the visitor's email app with the message pre-filled instead.
@@ -86,7 +85,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 relative z-10 min-h-screen flex items-center justify-center">
+    <section id="contact" className="pt-16 sm:pt-24 pb-10 sm:pb-12 px-4 sm:px-6 relative z-10 flex items-center justify-center">
       <motion.div 
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -313,7 +312,6 @@ export default function Contact() {
           </div>
         </div>
 
-        <Quote quote={portfolioData.quotes?.contact} className="mt-10" />
       </motion.div>
     </section>
   );

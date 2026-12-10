@@ -14,8 +14,8 @@ export default function Footer() {
 
   return (
     <footer className="glass border-x-0 border-b-0 rounded-none py-6 px-6 relative z-10 mt-auto">
-      <div className="max-w-7xl mx-auto flex flex-col gap-6">
-        <div className="pt-2 pb-5 border-b border-white/10">
+      <div className="max-w-7xl mx-auto flex flex-col gap-3">
+        <div className="pb-3 border-b border-white/10">
           <Quote quote={quotes?.footer} />
         </div>
 
