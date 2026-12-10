@@ -13,7 +13,7 @@
 .portrait-cube-inner { scale: .52; animation: portrait-cube-rotate var(--cube-duration) linear infinite; }
 .portrait-cube-outer { animation: portrait-cube-rotate var(--cube-duration) linear infinite reverse; }
 .portrait-cube-face { position: absolute; inset: 0; display: block; backface-visibility: visible; box-shadow: inset 0 0 2px #fff9,inset 0 0 25px #fff3,inset 0 0 32px 16px #0000000d; }
-.portrait-cube-outer .portrait-cube-face { border: 1px solid rgba(255,255,255,.65); background: linear-gradient(180deg,#fff7,#fff0),radial-gradient(circle at 50% -50%,rgba(175,255,80,.8),transparent 45%,rgba(31,198,178,.2)); backdrop-filter: blur(2px); }
+.portrait-cube-outer .portrait-cube-face { border: 1px solid rgba(255,255,255,.65); background: linear-gradient(180deg,#fff7,#fff0),radial-gradient(circle at 50% -50%,rgba(175,255,80,.8),transparent 45%,rgba(31,198,178,.2)); }
 .portrait-cube-inner .portrait-cube-face { background: rgba(169,255,63,.74); box-shadow: inset 0 0 12px #0005,inset 0 0 40px #fff8; }
 .portrait-cube-front { transform: translateZ(calc(var(--cube-size) / 2)); }.portrait-cube-back { transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); }.portrait-cube-right { transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); }.portrait-cube-left { transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); }.portrait-cube-top { transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); }.portrait-cube-bottom { transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); filter: blur(12px); }
 .portrait-cube-blur { position: absolute; inset: 0; filter: blur(2px); }
@@ -35,3 +35,4 @@
 .portrait-nameplate { z-index: 7; left: 50%; bottom: 0; min-width: 295px; border-radius: 999px; transform: translateX(-50%); }
 @media (max-width: 640px) { .portrait-scene { width: min(100%,390px); height: 440px; }.portrait-glass-cube { --cube-size: 145px; }.portrait-slide-word { font-size: 30px; }.portrait-object { width: 65px; height: 65px; }.object-globe { width: 80px; height: 80px; }.object-server { width: 58px; height: 58px; }.object-shield,.object-database-cpu,.object-cloud { width: 70px; height: 70px; }.portrait-badge { padding: 7px 9px; font-size: 10px; }.badge-code,.badge-request { left: 0; }.badge-host,.badge-model { right: 0; }.portrait-person { width: 125%; height: 136%; }.portrait-nameplate { min-width: 260px; padding: 9px 12px; } }
 @media (prefers-reduced-motion: reduce) { .portrait-object,.portrait-badge { transition: none; }.portrait-object-face,.portrait-cube-inner,.portrait-cube-outer,.portrait-slide-content { animation: none; }.portrait-badge { translate: none !important; } }
+.portrait-scene.is-paused *, .portrait-scene.is-paused { animation-play-state: paused !important; }

@@ -9,6 +9,7 @@ import About from './sections/About';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Education from './sections/Education';
+import Hobbies from './sections/Hobbies';
 import Contact from './sections/Contact';
 import { portfolioData } from './data/portfolio';
 
@@ -24,6 +25,7 @@ function App() {
         <Skills />
         <Projects />
         <Education />
+        <Hobbies />
         <Contact />
       </main>
       

@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, BookOpen, Calendar, MapPin } from 'lucide-react';
+import { GraduationCap, BookOpen, Calendar, MapPin, Briefcase, ExternalLink } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
+import Quote from '../components/Quote';
 
 export default function Education() {
   return (
@@ -14,7 +15,8 @@ export default function Education() {
           transition={{ duration: 0.8 }}
           className="text-center mb-14 sm:mb-24"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">Education & Research</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">Experience, Education & Research</h2>
+          <Quote quote={portfolioData.quotes?.experience} />
         </motion.div>
         
         {/* Timeline Container */}
@@ -22,6 +24,65 @@ export default function Education() {
           {/* Vertical Line */}
           <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#7C3AED] via-[#2563EB] to-transparent md:-translate-x-1/2 rounded-full opacity-50 z-0"></div>
           
+          {/* Experience Entries */}
+          {portfolioData.experience?.map((exp) => (
+            <div key={exp.id} className="relative flex flex-col items-center w-full mb-16">
+              {/* Center Dot for Experience */}
+              <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-[#7C3AED] shadow-[0_0_15px_#7C3AED] transform -translate-x-[7px] md:-translate-x-1/2 mt-8 md:mt-0 z-10"></div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6 }}
+                className="w-full pl-12 md:pl-0 flex justify-center"
+              >
+                <div className="glass p-6 sm:p-8 md:p-10 hover:-translate-y-1 transition-transform duration-300 relative group max-w-3xl w-full border border-white/10 hover:border-[#7C3AED]/50 shadow-xl">
+                  {/* Purple Glow */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#7C3AED]/0 to-[#7C3AED]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+
+                  <div className="relative flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+                    <div className="flex items-center gap-3">
+                      <Briefcase className="w-6 h-6 text-[#A78BFA]" />
+                      <h3 className="text-xl font-bold text-white">Experience</h3>
+                    </div>
+                    <span className="label-mono flex items-center gap-1.5 text-purple-300 bg-purple-950/70 border border-purple-500/40 px-3 py-1 rounded-md font-semibold shadow-sm self-start md:self-auto">
+                      <Calendar className="w-3.5 h-3.5" />
+                      {exp.period}
+                    </span>
+                  </div>
+
+                  <h4 className="relative text-lg md:text-xl text-white mb-4 font-bold leading-snug">
+                    {exp.role},{' '}
+                    <a
+                      href={exp.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${exp.company} website (opens in a new tab)`}
+                      className="inline-flex items-center gap-1.5 text-[#A78BFA] hover:text-white transition-colors"
+                    >
+                      {exp.company}
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  </h4>
+
+                  <p className="relative text-gray-200 leading-relaxed font-normal text-sm md:text-base mb-4 border-l-2 border-[#7C3AED] pl-4 py-1">
+                    {exp.summary}
+                  </p>
+
+                  <ul className="relative space-y-2">
+                    {exp.bullets.map((bullet, bIndex) => (
+                      <li key={bIndex} className="text-gray-300 text-sm md:text-base flex items-start gap-2.5">
+                        <span className="text-[#00e5ff] mt-0.5 shrink-0" aria-hidden="true">▹</span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            </div>
+          ))}
+
           {/* Education Entries */}
           {portfolioData.education.map((edu, index) => {
             const isLeft = index % 2 === 0;

@@ -48,15 +48,15 @@ export default function About() {
         whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, delay: 0.1 }}
-        animate={{ y: [0, -12, 0] }}
-        transition={{ y: { duration: 5, repeat: Infinity, ease: "easeInOut" } }}
-        className="pointer-events-none select-none absolute top-[4%] left-[2%] sm:left-[4%] md:left-[6%] z-0 w-[100px] sm:w-[150px] md:w-[190px]"
+        className="pointer-events-none select-none absolute top-[4%] left-[2%] sm:left-[4%] md:left-[6%] z-0 w-[64px] sm:w-[150px] md:w-[190px]"
       >
         <img
           src={ABOUT_DECORATIVE_ASSETS.moon}
           alt="3D Glass Moon"
           loading="lazy"
-          className="w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(0,210,255,0.45)]"
+          decoding="async"
+          className="about-float w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(0,210,255,0.45)]"
+          style={{ '--float-y': '-12px', '--float-dur': '5s', '--float-delay': '0s' }}
         />
       </motion.div>
 
@@ -66,15 +66,15 @@ export default function About() {
         whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, delay: 0.15 }}
-        animate={{ y: [0, -14, 0] }}
-        transition={{ y: { duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.4 } }}
-        className="pointer-events-none select-none absolute top-[4%] right-[2%] sm:right-[4%] md:right-[6%] z-0 w-[100px] sm:w-[150px] md:w-[190px]"
+        className="pointer-events-none select-none absolute top-[4%] right-[2%] sm:right-[4%] md:right-[6%] z-0 w-[64px] sm:w-[150px] md:w-[190px]"
       >
         <img
           src={ABOUT_DECORATIVE_ASSETS.lego}
           alt="3D Glass Lego"
           loading="lazy"
-          className="w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(182,0,168,0.5)]"
+          decoding="async"
+          className="about-float w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(182,0,168,0.5)]"
+          style={{ '--float-y': '-14px', '--float-dur': '5.5s', '--float-delay': '0.4s' }}
         />
       </motion.div>
 
@@ -84,15 +84,15 @@ export default function About() {
         whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, delay: 0.2 }}
-        animate={{ y: [0, -10, 0] }}
-        transition={{ y: { duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: 0.2 } }}
-        className="pointer-events-none select-none absolute top-[48%] left-[2%] sm:left-[3%] md:left-[4%] z-0 w-[80px] sm:w-[120px] md:w-[150px]"
+        className="pointer-events-none select-none absolute top-[48%] left-[2%] sm:left-[3%] md:left-[4%] z-0 w-[56px] sm:w-[120px] md:w-[150px]"
       >
         <img
           src={ABOUT_DECORATIVE_ASSETS.object3d}
           alt="3D Glass Smiley"
           loading="lazy"
-          className="w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(124,58,237,0.5)]"
+          decoding="async"
+          className="about-float w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(124,58,237,0.5)]"
+          style={{ '--float-y': '-10px', '--float-dur': '4.8s', '--float-delay': '0.2s' }}
         />
       </motion.div>
 
@@ -102,15 +102,15 @@ export default function About() {
         whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9, delay: 0.25 }}
-        animate={{ y: [0, -12, 0] }}
-        transition={{ y: { duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.6 } }}
-        className="pointer-events-none select-none absolute top-[48%] right-[2%] sm:right-[3%] md:right-[4%] z-0 w-[90px] sm:w-[130px] md:w-[160px]"
+        className="pointer-events-none select-none absolute top-[48%] right-[2%] sm:right-[3%] md:right-[4%] z-0 w-[60px] sm:w-[130px] md:w-[160px]"
       >
         <img
           src={ABOUT_DECORATIVE_ASSETS.group3d}
           alt="3D Glass Cursor"
           loading="lazy"
-          className="w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(0,229,255,0.45)]"
+          decoding="async"
+          className="about-float w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(0,229,255,0.45)]"
+          style={{ '--float-y': '-12px', '--float-dur': '5.2s', '--float-delay': '0.6s' }}
         />
       </motion.div>
 
@@ -129,10 +129,10 @@ export default function About() {
         </motion.div>
 
         {/* Frosted Dark Glass Card for guaranteed 100% text readability */}
-        <div className="relative max-w-[680px] w-full px-6 py-6 sm:px-8 sm:py-8 rounded-3xl bg-[#0A0A12]/80 backdrop-blur-2xl border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
+        <div className="relative max-w-[680px] w-full px-6 py-6 sm:px-8 sm:py-8 rounded-3xl bg-[#0A0A12]/80 backdrop-blur-lg border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
           <AnimatedText
             text={ABOUT_PARAGRAPH}
-            className="text-white font-medium text-center leading-relaxed text-[clamp(1rem,2vw,1.25rem)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+            className="text-white font-medium text-center leading-relaxed text-[clamp(1rem,2vw,1.25rem)]"
           />
         </div>
 

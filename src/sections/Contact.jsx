@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Phone, MapPin, Copy, CheckCircle2, Send, Loader2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Copy, CheckCircle2, Send, Loader2, Rocket, ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import SocialCard from '../components/SocialCard';
+import Quote from '../components/Quote';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -58,10 +59,33 @@ export default function Contact() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6">
                 Let's build <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7C3AED] to-[#FF9FFC]">something.</span>
               </h2>
-              <p className="text-gray-200 text-lg md:text-xl leading-relaxed mb-10 font-normal">
-                Open to internships, freelance projects, and collaborations. 
+              <p className="text-gray-200 text-lg md:text-xl leading-relaxed mb-6 font-normal">
+                Open to internships, freelance projects, and collaborations.
                 Whether you have a question or just want to say hi, I'll try my best to get back to you!
               </p>
+
+              {/* Startup note */}
+              {portfolioData.startup && (
+                <a
+                  href={portfolioData.startup.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${portfolioData.startup.name} website (opens in a new tab)`}
+                  className="group flex items-start gap-3 p-3 sm:p-4 mb-8 max-w-md rounded-xl border border-[#7C3AED]/30 bg-[#7C3AED]/10 hover:bg-[#7C3AED]/20 hover:border-[#7C3AED]/60 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#7C3AED]/25 flex items-center justify-center shrink-0">
+                    <Rocket className="w-5 h-5 text-[#A78BFA]" aria-hidden="true" />
+                  </div>
+                  <div className="text-left min-w-0">
+                    <p className="text-xs uppercase tracking-wider font-semibold text-gray-400">Currently co-founding</p>
+                    <p className="text-white font-semibold flex items-center gap-1">
+                      {portfolioData.startup.name}
+                      <ArrowUpRight className="w-4 h-4 text-[#A78BFA] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                    </p>
+                    <p className="text-gray-300 text-sm leading-snug">{portfolioData.startup.tagline}</p>
+                  </div>
+                </a>
+              )}
               
               <div className="flex flex-col gap-6">
                 {/* Email Copy Button */}
@@ -227,6 +251,8 @@ export default function Contact() {
             
           </div>
         </div>
+
+        <Quote quote={portfolioData.quotes?.contact} className="mt-10" />
       </motion.div>
     </section>
   );

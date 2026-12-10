@@ -5,7 +5,9 @@ export default function EvolveBackground() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
+    if (!video) return undefined;
+
+    const play = () => {
       video.muted = true;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
@@ -13,7 +15,13 @@ export default function EvolveBackground() {
           // Autoplay policy fallback
         });
       }
-    }
+    };
+
+    // Stop decoding the full-screen video while the tab is in the background.
+    const onVisibility = () => (document.hidden ? video.pause() : play());
+    document.addEventListener('visibilitychange', onVisibility);
+    play();
+    return () => document.removeEventListener('visibilitychange', onVisibility);
   }, []);
 
   return (

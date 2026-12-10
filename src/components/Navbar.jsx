@@ -7,6 +7,7 @@ const navLinks = [
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
   { name: 'Education', href: '#education' },
+  { name: 'Hobbies', href: '#hobbies' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -21,10 +22,13 @@ export default function Navbar() {
   });
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['hero', ...navLinks.map(link => link.href.substring(1))];
+    const sections = ['hero', ...navLinks.map(link => link.href.substring(1))];
+    let ticking = false;
+
+    // Measure at most once per animation frame instead of on every scroll event.
+    const update = () => {
+      ticking = false;
       let current = '';
-      
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
@@ -34,17 +38,21 @@ export default function Navbar() {
           }
         }
       }
-      
-      if (current !== activeSection) {
-        setActiveSection(current);
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    update();
 
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [activeSection]);
+  }, []);
 
   const handleLinkClick = (e, href) => {
     e.preventDefault();
@@ -76,7 +84,7 @@ export default function Navbar() {
           </a>
 
           {/* Floating White Center Nav Pill */}
-          <nav className="hidden md:flex items-center justify-around flex-1 max-w-[460px] h-11 sm:h-12 px-5 bg-white rounded-full shadow-[0_4px_16px_rgba(0,0,0,0.25)]">
+          <nav className="hidden md:flex items-center justify-around flex-1 max-w-[540px] h-11 sm:h-12 px-5 bg-white rounded-full shadow-[0_4px_16px_rgba(0,0,0,0.25)]">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (

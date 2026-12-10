@@ -1,11 +1,15 @@
 import mirajPhoto from '../assets/cv-photo.png';
 import agribotImage from '../assets/agribot.jpg';
 import ecoriseImage from '../assets/ecorise.png';
-import pharmacyImage from '../assets/pharmacy.jpg.jpg';
+import pharmacyImage from '../assets/pharmacy.webp';
 import fcommerceOrderDeskImage from '../assets/fcommerce-order-desk.png';
 import ragChatImage from '../assets/rag-chat.png';
-import tomatoMaturityImage from '../assets/tomato-maturity.jpg';
+import tomatoMaturityImage from '../assets/tomato-maturity.webp';
 import samsungPhoneSystemImage from '../assets/samsung-phone-system.jpg';
+import reverseCloudHomeImage from '../assets/reverse-cloud-home.webp';
+import reverseCloudServicesImage from '../assets/reverse-cloud-services.webp';
+import reverseCloudScheduleImage from '../assets/reverse-cloud-schedule.webp';
+import reverseCloudFooterImage from '../assets/reverse-cloud-footer.webp';
 
 export const portfolioData = {
   hero: {
@@ -73,6 +77,36 @@ export const portfolioData = {
     ]
   },
   projects: [
+    {
+      id: 10,
+      title: "Reverse Cloud: Developer-Led Tech Startup",
+      role: "Co-Founder & Frontend Lead",
+      period: "Oct 2026 – Present",
+      team: "Team of 5 engineers",
+      tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "GSAP", "Supabase", "next-intl", "FastAPI", "PydanticAI", "Ollama", "Docker", "Cloudflare Tunnel", "Vitest"],
+      summary: "Co-founded a developer-led startup: a bilingual site, client portal, staff workspace and an AI sales assistant that books calls.",
+      description: "A developer-led tech startup I co-founded with a group of enthusiastic engineers. We build AI-powered software and services, with a bilingual (English/Bangla) website, client portal, staff admin workspace and an AI sales assistant that gives estimates and books calls.",
+      highlights: [
+        "Bilingual (English/Bangla) UI system: scheduling, portal reviews, booking cards.",
+        "Services redesign: categories, filters, clean URLs and Cloudflare R2 images.",
+        "Services hero with soft drifting light, a mouse-reactive dot grid, a word-by-word heading and a scrolling technology strip.",
+        "Ran a frontend audit across chat, client portal, booking, mobile menu and translations, and shipped the fixes.",
+        "Built the site footer: animated CTAs, a copy-to-clipboard support email, social links and an outlined wordmark that glows neon from the cursor on desktop and loops a glow wave on mobile.",
+        "Accessibility throughout: keyboard and screen-reader support, with minimal animation for visitors who prefer reduced motion."
+      ],
+      image: reverseCloudHomeImage,
+      imageAlt: "Reverse Cloud home page hero reading “An AI Product Team That Thinks Beyond The Build”",
+      imagePosition: "top",
+      gallery: [
+        { src: reverseCloudHomeImage, alt: "Reverse Cloud home page hero with Explore Services and Book a Discovery Call buttons" },
+        { src: reverseCloudServicesImage, alt: "Reverse Cloud Services hero with a dot grid background and a scrolling strip of technologies" },
+        { src: reverseCloudScheduleImage, alt: "Reverse Cloud booking page with a meeting picker and a calendar card" },
+        { src: reverseCloudFooterImage, alt: "Reverse Cloud footer with call-to-action, support email copy button, social links and outlined wordmark" }
+      ],
+      github: null,
+      demo: "https://reverse-cloud.dev",
+      demoLabel: "Visit Live Site"
+    },
     {
       id: 9,
       title: "Samsung Phone Query & Review System",
@@ -190,6 +224,83 @@ export const portfolioData = {
     }
     */
   ],
+  experience: [
+    {
+      id: 1,
+      role: "Co-Founder & Frontend Lead",
+      company: "Reverse Cloud",
+      url: "https://reverse-cloud.dev",
+      period: "Oct 2026 – Present",
+      summary: "Co-founded Reverse Cloud, a developer-led tech startup run by an enthusiastic team of 5 engineers who build AI-powered software and services. I lead the frontend across the bilingual website, client portal, staff admin workspace and AI sales assistant.",
+      bullets: [
+        "Built the bilingual (English/Bangla) UI component system, including scheduling and chat-based booking cards.",
+        "Redesigned the Services experience with categories, filters, clean URLs and an animated hero.",
+        "Led a frontend audit across chat, client portal, booking and translations, and shipped the fixes.",
+        "Kept the site keyboard and screen-reader friendly, with reduced-motion support."
+      ]
+    }
+  ],
+  startup: {
+    name: "Reverse Cloud",
+    url: "https://reverse-cloud.dev",
+    tagline: "A developer-led startup built by a crew of enthusiastic engineers."
+  },
+  hobbies: [
+    {
+      id: 'gaming',
+      tag: 'HOBBY // 01 · GAMING',
+      titleMain: 'Game',
+      titleBold: 'On',
+      emoji: '🎮',
+      description: "My favourite way to recharge after a long debugging session: grab the controller and play.",
+      chips: ['Gaming', 'Game nights', 'GG'],
+      btnLabel: 'Press Start',
+      btnActive: 'GG, well played!',
+      accent: 'linear-gradient(135deg, #059669, #0D9488)'
+    },
+    {
+      id: 'movies-anime',
+      tag: 'HOBBY // 02 · SCREEN',
+      titleMain: 'Movies &',
+      titleBold: 'Anime',
+      emoji: '🎬',
+      description: "Great stories, great characters and the plot twist that keeps me up way too late. Movie nights and anime binges are my reset button.",
+      chips: ['Movies', 'Anime', 'Binge mode'],
+      btnLabel: 'Play',
+      btnActive: 'Next episode ▶',
+      accent: 'linear-gradient(135deg, #7C3AED, #DB2777)'
+    },
+    {
+      id: 'barca',
+      tag: 'HOBBY // 03 · CULER',
+      titleMain: 'Força',
+      titleBold: 'Barça',
+      emoji: '🔵🔴',
+      description: "Huge FC Barcelona fan, a culer through and through. Win or lose, it's always Més que un club.",
+      chips: ['FC Barcelona', 'Culer', 'Més que un club', 'Blaugrana'],
+      btnLabel: 'Força Barça',
+      btnActive: 'Visca el Barça!',
+      accent: 'linear-gradient(135deg, #004D98, #A50044)'
+    },
+    {
+      id: 'f1',
+      tag: 'HOBBY // 04 · F1',
+      titleMain: 'Formula',
+      titleBold: 'One',
+      emoji: '🏎️',
+      description: "F1 fan in Max Verstappen's corner, part of the Orange Army. Race weekends are non-negotiable.",
+      chips: ['Formula 1', 'Max Verstappen', 'Orange Army'],
+      btnLabel: 'Lights Out',
+      btnActive: 'Simply lovely!',
+      accent: 'linear-gradient(135deg, #F97316, #EA580C)'
+    }
+  ],
+  quotes: {
+    projects: { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
+    experience: { text: "The best way to predict the future is to invent it.", author: "Alan Kay" },
+    contact: { text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
+    footer: { text: "Simplicity is prerequisite for reliability.", author: "Edsger W. Dijkstra" }
+  },
   education: [
     {
       id: 1,

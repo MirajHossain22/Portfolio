@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import portrait from '../assets/cv-photo-cutout.png';
-import objectsSheet from '../assets/portrait-objects.png';
+import portrait from '../assets/cv-photo-cutout.webp';
+import objectsSheet from '../assets/portrait-objects.webp';
 import './portrait.css';
 
 const objects = [
@@ -33,12 +33,38 @@ export default function PortraitCard() {
     let mouseX = 0;
     let mouseY = 0;
 
+    // Cached layout values: reading clientWidth/getBoundingClientRect every frame forces layout.
+    let rx = 0;
+    let ry = 0;
+    let stageRect = stage.getBoundingClientRect();
+    const measure = () => {
+      rx = Math.min(stage.clientWidth * .45, 225);
+      ry = Math.min(stage.clientHeight * .48, 275);
+      stageRect = stage.getBoundingClientRect();
+    };
+    measure();
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(stage);
+
+    // Hover state tracked by events instead of element.matches(':hover') every frame.
+    const hovered = new WeakSet();
+    const hoverTargets = [...icons, ...badges];
+    const onEnter = (e) => hovered.add(e.currentTarget);
+    const onLeave = (e) => hovered.delete(e.currentTarget);
+    hoverTargets.forEach((el) => {
+      el.addEventListener('pointerenter', onEnter);
+      el.addEventListener('pointerleave', onLeave);
+    });
+
     const onPointerMove = (event) => {
-      const rect = stage.getBoundingClientRect();
+      stageRect = stage.getBoundingClientRect();
+      const rect = stageRect;
       targetX = Math.max(-1, Math.min(1, (event.clientX - rect.left - rect.width / 2) / (rect.width / 2)));
       targetY = Math.max(-1, Math.min(1, (event.clientY - rect.top - rect.height / 2) / (rect.height / 2)));
     };
     const onPointerLeave = () => { targetX = 0; targetY = 0; };
+
+    icons.forEach((icon) => { icon.style.zIndex = '5'; });
 
     const tick = (now) => {
       const dt = Math.min((now - last) / 1000, .05);
@@ -48,34 +74,59 @@ export default function PortraitCard() {
       mouseX += (targetX - mouseX) * .1;
       mouseY += (targetY - mouseY) * .1;
       const total = reduceMotion.matches ? 0 : angle - scroll * .0012;
-      const rx = Math.min(stage.clientWidth * .45, 225);
-      const ry = Math.min(stage.clientHeight * .48, 275);
 
       icons.forEach((icon, index) => {
         const theta = total + index * Math.PI * 2 / icons.length - 2.2;
         const front = (Math.sin(theta) + 1) / 2;
         const x = Math.cos(theta) * rx - mouseX * 12;
         const y = Math.sin(theta) * ry - mouseY * 10;
-        const scale = (icon.matches(':hover') ? 1.2 : 1) * (.88 + front * .18);
+        const scale = (hovered.has(icon) ? 1.2 : 1) * (.88 + front * .18);
         icon.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
-        icon.style.zIndex = '5';
       });
 
       if (!reduceMotion.matches) {
         portraitElement.style.transform = `translateX(-50%) translate3d(${mouseX * 7}px, ${mouseY * 5 - Math.min(scroll * .025, 35)}px, 0)`;
         badges.forEach((badge, index) => {
           const bob = Math.sin(now * .002 + index * 1.4) * 4;
-          badge.style.translate = `${mouseX * (16 + index * 3)}px ${mouseY * (12 + index * 2) + bob - (badge.matches(':hover') ? 8 : 0)}px`;
+          badge.style.translate = `${mouseX * (16 + index * 3)}px ${mouseY * (12 + index * 2) + bob - (hovered.has(badge) ? 8 : 0)}px`;
         });
       }
       frame = requestAnimationFrame(tick);
     };
 
+    // Run the loop (and CSS animations) only while the portrait is on screen and the tab is visible.
+    let onScreen = true;
+    const start = () => {
+      if (frame || !onScreen || document.hidden) return;
+      last = performance.now();
+      stage.classList.remove('is-paused');
+      frame = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      stage.classList.add('is-paused');
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) start(); else stop();
+    }, { rootMargin: '100px' });
+    io.observe(stage);
+    const onVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener('visibilitychange', onVisibility);
+
     stage.addEventListener('pointermove', onPointerMove, { passive: true });
     stage.addEventListener('pointerleave', onPointerLeave);
-    frame = requestAnimationFrame(tick);
+    start();
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
+      io.disconnect();
+      resizeObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      hoverTargets.forEach((el) => {
+        el.removeEventListener('pointerenter', onEnter);
+        el.removeEventListener('pointerleave', onLeave);
+      });
       stage.removeEventListener('pointermove', onPointerMove);
       stage.removeEventListener('pointerleave', onPointerLeave);
     };

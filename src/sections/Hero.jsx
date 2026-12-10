@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Mail, Phone, ChevronDown, Brain, Eye, Cpu, Network, Layers, Crosshair } from 'lucide-react';
 import { FiGithub, FiLinkedin } from 'react-icons/fi';
 import { SiReact, SiPhp, SiMysql, SiPython, SiOpencv, SiNodedotjs, SiDocker, SiPytorch, SiFastapi, SiScikitlearn } from 'react-icons/si';
@@ -7,6 +7,8 @@ import { portfolioData } from '../data/portfolio';
 import PortraitCard from '../components/PortraitCard';
 
 export default function Hero() {
+  const sectionRef = useRef(null);
+  const heroInView = useInView(sectionRef, { margin: '100px' });
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -56,7 +58,7 @@ export default function Hero() {
   const uniqueTechStack = [...new Set(techStack)];
 
   return (
-    <section id="hero" className="relative min-h-screen flex flex-col justify-center items-center pt-16 sm:pt-24 pb-24 overflow-hidden">
+    <section id="hero" ref={sectionRef} className={`${heroInView ? '' : 'is-offscreen '}relative min-h-screen flex flex-col justify-center items-center pt-16 sm:pt-24 pb-24 overflow-hidden`}>
 
       <div className="flex-1 flex flex-col justify-center items-center w-full px-4 sm:px-6 max-w-7xl mx-auto z-10 mt-6 sm:mt-8">
 
@@ -68,7 +70,7 @@ export default function Hero() {
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="hero-left-card w-full lg:col-span-7 xl:col-span-7 relative rounded-[28px] sm:rounded-3xl p-2 sm:p-2.5 bg-neutral-50 -skew-x-6 -translate-y-3 sm:-translate-y-4 hover:-translate-y-1 hover:translate-x-0 hover:skew-x-0 transition-all duration-500 ease-out shadow-[14px_14px_0px_#000000] hover:shadow-[4px_4px_0px_#000000]"
+            className="hero-left-card w-full lg:col-span-7 xl:col-span-7 relative rounded-[28px] sm:rounded-3xl p-2 sm:p-2.5 bg-neutral-50 sm:-skew-x-6 -translate-y-3 sm:-translate-y-4 hover:-translate-y-1 hover:translate-x-0 hover:skew-x-0 transition-all duration-500 ease-out shadow-[8px_8px_0px_#000000] sm:shadow-[14px_14px_0px_#000000] hover:shadow-[4px_4px_0px_#000000]"
           >
             <div className="w-full h-full bg-[#0A0A10] text-neutral-50 rounded-[20px] sm:rounded-[22px] p-5 sm:p-8 md:p-12 flex flex-col items-center justify-center text-center border border-white/5">
               {/* Eyebrow */}

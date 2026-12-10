@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
 import { ExternalLink, X } from 'lucide-react';
 import { FiGithub } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolio';
+import Quote from '../components/Quote';
 
 const filters = ['All', 'Web', 'AI/ML'];
 const projectCategoryMap = {
@@ -14,11 +15,12 @@ const projectCategoryMap = {
   6: ['Web', 'AI/ML'],
   7: ['Web', 'AI/ML'],
   8: ['Web'],
-  9: ['Web', 'AI/ML']
+  9: ['Web', 'AI/ML'],
+  10: ['Web', 'AI/ML'] // Reverse Cloud
 };
 
 const hasProjectLink = (url) => Boolean(url && url !== '#');
-const projectOrder = [9, 6, 7, 8, 1, 2, 3, 4];
+const projectOrder = [10, 9, 6, 7, 8, 1, 2, 3, 4];
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -66,13 +68,14 @@ export default function Projects() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <span className="text-[#00e5ff] font-mono text-xs uppercase tracking-[0.25em] mb-3 block font-bold">
+          <span className="text-[#00e5ff] font-mono text-xs uppercase tracking-[0.25em] mb-3 block font-bold [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">
             Interactive Showcase
           </span>
           <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6">
             Featured Projects
           </h2>
-          
+          <Quote quote={portfolioData.quotes?.projects} />
+
           {/* Filter Pills */}
           <div className="flex flex-wrap justify-center gap-3 mt-8">
             {filters.map((filter) => (
@@ -155,21 +158,38 @@ export default function Projects() {
                 </div>
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-5 sm:mb-6 pr-8">{selectedProject.title}</h3>
                 
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {selectedProject.tags.map((tag, i) => (
-                    <span key={i} className="label-mono px-3 py-1.5 bg-white/5 border border-white/10 rounded-md text-gray-300">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                
+                {!selectedProject.role && (
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {selectedProject.tags.map((tag, i) => (
+                      <span key={i} className="label-mono px-3 py-1.5 bg-white/5 border border-white/10 rounded-md text-gray-300">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {selectedProject.role && (
+                  <h4 className="text-xs uppercase tracking-widest text-gray-400 font-mono mb-3 font-semibold">Overview</h4>
+                )}
                 <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-7 sm:mb-8 font-light">
                   {selectedProject.description}
                 </p>
 
+                {selectedProject.role && (
+                  <div className="mb-8">
+                    <h4 className="text-xs uppercase tracking-widest text-gray-400 font-mono mb-3 font-semibold">My Role</h4>
+                    <p className="text-white text-base sm:text-lg font-semibold">{selectedProject.role}</p>
+                    <p className="text-gray-400 text-sm font-mono mt-1">
+                      {[selectedProject.team, selectedProject.period].filter(Boolean).join(' · ')}
+                    </p>
+                  </div>
+                )}
+
                 {selectedProject.highlights?.length > 0 && (
                   <div className="mb-8">
-                    <h4 className="text-xs uppercase tracking-widest text-gray-400 font-mono mb-3 font-semibold">Key Highlights & Architecture</h4>
+                    <h4 className="text-xs uppercase tracking-widest text-gray-400 font-mono mb-3 font-semibold">
+                      {selectedProject.role ? 'What I Built' : 'Key Highlights & Architecture'}
+                    </h4>
                     <ul className="space-y-2">
                       {selectedProject.highlights.map((highlight, hIndex) => (
                         <li key={hIndex} className="text-gray-300 text-sm sm:text-base flex items-start gap-2.5">
@@ -180,13 +200,43 @@ export default function Projects() {
                     </ul>
                   </div>
                 )}
-                
+
+                {selectedProject.role && (
+                  <div className="mb-8">
+                    <h4 className="text-xs uppercase tracking-widest text-gray-400 font-mono mb-3 font-semibold">Stack</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedProject.tags.map((tag, i) => (
+                        <span key={i} className="label-mono px-3 py-1.5 bg-white/5 border border-white/10 rounded-md text-gray-300">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {selectedProject.gallery?.length > 0 && (
+                  <div className="mb-8">
+                    <h4 className="text-xs uppercase tracking-widest text-gray-400 font-mono mb-3 font-semibold">Screenshots</h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {selectedProject.gallery.map((shot, sIndex) => (
+                        <img
+                          key={sIndex}
+                          src={shot.src}
+                          alt={shot.alt}
+                          loading="lazy"
+                          className="w-full aspect-[16/10] object-cover object-top rounded-xl border border-white/10 bg-[#14141E]"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {(hasProjectLink(selectedProject.demo) || hasProjectLink(selectedProject.github)) && (
                   <div className="flex flex-wrap gap-4 pt-4 border-t border-white/10">
                     {hasProjectLink(selectedProject.demo) && (
-                      <a aria-label={`Open live demo for ${selectedProject.title}`} href={selectedProject.demo} target="_blank" rel="noopener noreferrer" className="btn-primary flex items-center gap-2">
+                      <a aria-label={`${selectedProject.demoLabel || 'Open live demo'} for ${selectedProject.title} (opens in a new tab)`} href={selectedProject.demo} target="_blank" rel="noopener noreferrer" className="btn-primary flex items-center gap-2">
                         <ExternalLink className="w-5 h-5" />
-                        Live Demo
+                        {selectedProject.demoLabel || 'Live Demo'}
                       </a>
                     )}
                     {hasProjectLink(selectedProject.github) && (
@@ -217,17 +267,20 @@ function StickyProjectCard({
   const rangeStart = totalCards > 1 ? index / totalCards : 0;
   const scale = useTransform(progress, [rangeStart, 1], [1, targetScale]);
   const formattedNumber = String(index + 1).padStart(2, '0');
+  const cardRef = useRef(null);
+  const cardInView = useInView(cardRef, { margin: '200px' });
   const categoryLabel = projectCategoryMap[project.id]?.join(' · ') || 'ENGINEERING';
 
   return (
     <div className="h-[82vh] min-h-[620px] sm:min-h-[680px] flex items-start justify-center sticky top-20 sm:top-24 md:top-28">
       <motion.article
+        ref={cardRef}
         style={{
           scale,
           top: `${index * 24}px`,
           willChange: 'transform',
         }}
-        className="project-card-container relative w-full max-w-6xl origin-top rounded-[36px] sm:rounded-[48px] md:rounded-[56px]"
+        className={`project-card-container${cardInView ? '' : ' is-offscreen'} relative w-full max-w-6xl origin-top rounded-[36px] sm:rounded-[48px] md:rounded-[56px]`}
       >
         {/* Circulating LED Blob Animation (From Uiverse by dylanharriscameron) */}
         <div className="project-card-blob" aria-hidden="true" />
@@ -247,7 +300,7 @@ function StickyProjectCard({
                 <span className="text-[#00e5ff] font-mono uppercase tracking-[0.2em] text-xs sm:text-sm font-semibold">
                   {categoryLabel}
                 </span>
-                <h3 className="text-white font-bold tracking-tight text-xl sm:text-2xl md:text-3xl truncate">
+                <h3 className="project-title text-white font-bold tracking-tight text-xl sm:text-2xl md:text-3xl">
                   {project.title}
                 </h3>
               </div>
@@ -259,11 +312,11 @@ function StickyProjectCard({
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open live demo for ${project.title}`}
+                  aria-label={`${project.demoLabel || 'Open live demo'} for ${project.title} (opens in a new tab)`}
                   className="btn-primary !py-2.5 !px-5 text-xs sm:text-sm flex items-center gap-2 rounded-full font-medium"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  Live Demo
+                  {project.demoLabel || 'Live Demo'}
                 </a>
               )}
               {hasProjectLink(project.github) && (
@@ -287,7 +340,7 @@ function StickyProjectCard({
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
                 <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-4 line-clamp-3">
-                  {project.description}
+                  {project.summary || project.description}
                 </p>
 
                 {project.highlights?.length > 0 && (
@@ -317,7 +370,7 @@ function StickyProjectCard({
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className="text-xs uppercase tracking-widest text-[#00e5ff] hover:text-white transition-colors flex items-center gap-1.5 font-mono cursor-pointer"
+                  className="text-xs uppercase tracking-widest text-[#00e5ff] hover:text-white transition-colors flex items-center gap-1.5 font-mono cursor-pointer py-2 -my-2"
                 >
                   <span>View Full Details</span>
                   <span>→</span>
@@ -337,6 +390,7 @@ function StickyProjectCard({
                     src={project.image}
                     alt={project.imageAlt || project.title}
                     loading="lazy"
+                    decoding="async"
                     className={`w-full h-full ${project.imageFit === 'contain' ? 'object-contain p-6 bg-[#1a1a24]' : 'object-cover'} transition-transform duration-700 ease-out group-hover:scale-105`}
                     style={{ objectPosition: project.imagePosition || 'center' }}
                   />
