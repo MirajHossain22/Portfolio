@@ -127,6 +127,8 @@ export default function Skills() {
             {Object.keys(filterCategories).map((filter) => (
               <button
                 key={filter}
+                type="button"
+                aria-pressed={activeFilter === filter}
                 onClick={() => setActiveFilter(filter)}
                 className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
                   activeFilter === filter 
@@ -212,6 +214,7 @@ function SkillCard({ categoryGroup, index }) {
           <button 
             type="button"
             onClick={() => setIsActivated(!isActivated)}
+            aria-pressed={isActivated}
             className={`action-btn ${isActivated ? 'active' : ''}`}
             aria-label={`${meta.titleMain} ${meta.titleBold} status`}
           >

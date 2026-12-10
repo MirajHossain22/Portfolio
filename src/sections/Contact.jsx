@@ -5,33 +5,80 @@ import { portfolioData } from '../data/portfolio';
 import SocialCard from '../components/SocialCard';
 import Quote from '../components/Quote';
 
+// Formspree form ID (free at https://formspree.io). Put VITE_FORMSPREE_ID=xxxxxxx in a .env file.
+// Without it, the form opens the visitor's email app with the message pre-filled instead.
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID;
+
+// Copy text even where the async Clipboard API is unavailable (non-HTTPS) or denied.
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the legacy method
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [formState, setFormState] = useState('idle'); // idle, loading, success
+  const [formState, setFormState] = useState('idle'); // idle, loading, success, mailto, error
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(portfolioData.contact.email);
+  const handleCopyEmail = async () => {
+    const ok = await copyText(portfolioData.contact.email);
+    if (!ok) {
+      // Could not copy: open the email app instead so the visitor still gets the address
+      window.location.href = `mailto:${portfolioData.contact.email}`;
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
-    
+
+    if (!FORMSPREE_ID) {
+      // No form service configured: hand the message to the visitor's email app (nothing is lost)
+      const subject = encodeURIComponent(`Portfolio message from ${formData.name}`);
+      const body = encodeURIComponent(`${formData.message}\n\n— ${formData.name} (${formData.email})`);
+      window.location.href = `mailto:${portfolioData.contact.email}?subject=${subject}&body=${body}`;
+      setFormState('mailto');
+      setTimeout(() => setFormState('idle'), 6000);
+      return;
+    }
+
     setFormState('loading');
-    
-    // TODO: Integrate EmailJS, Formspree, or your backend here
-    
-    // Simulating network request for UI demo
-    setTimeout(() => {
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
       setFormState('success');
       setFormData({ name: '', email: '', message: '' });
-      
-      // Reset form state after 5 seconds
       setTimeout(() => setFormState('idle'), 5000);
-    }, 1500);
+    } catch {
+      setFormState('error');
+    }
   };
 
   const handleChange = (e) => {
@@ -90,7 +137,9 @@ export default function Contact() {
               <div className="flex flex-col gap-6">
                 {/* Email Copy Button */}
                 <button 
+                  type="button"
                   onClick={handleCopyEmail}
+                  aria-label={copied ? 'Email address copied' : `Copy email address ${portfolioData.contact.email}`}
                   className="flex items-center justify-between gap-3 p-3 sm:p-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/25 rounded-xl transition-all group w-full max-w-md min-w-0"
                 >
                   <div className="flex items-center gap-3 sm:gap-4 min-w-0">
@@ -149,7 +198,7 @@ export default function Contact() {
             {/* Right Side: Form */}
             <div className="bg-[#0A0A0F]/50 p-6 md:p-8 rounded-2xl border border-white/5 relative">
               <AnimatePresence>
-                {formState === 'success' && (
+                {(formState === 'success' || formState === 'mailto') && (
                   <motion.div 
                     initial={{ opacity: 0 }} 
                     animate={{ opacity: 1 }} 
@@ -161,8 +210,14 @@ export default function Contact() {
                         <CheckCircle2 className="w-10 h-10 text-emerald-400" />
                       </div>
                     </motion.div>
-                    <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                    <p className="text-gray-400">Thanks for reaching out. I'll get back to you soon.</p>
+                    <h3 className="text-2xl font-bold text-white mb-2" role="status">
+                      {formState === 'success' ? 'Message Sent!' : 'Almost there!'}
+                    </h3>
+                    <p className="text-gray-400">
+                      {formState === 'success'
+                        ? "Thanks for reaching out. I'll get back to you soon."
+                        : 'Your email app should open with the message ready. Just press send.'}
+                    </p>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -246,6 +301,12 @@ export default function Contact() {
                     </>
                   )}
                 </button>
+                {formState === 'error' && (
+                  <p role="alert" className="text-sm text-red-300 text-center">
+                    Sorry, the message couldn't be sent. Please email me directly at{' '}
+                    <a href={`mailto:${portfolioData.contact.email}`} className="underline hover:text-white">{portfolioData.contact.email}</a>.
+                  </p>
+                )}
               </form>
             </div>
             

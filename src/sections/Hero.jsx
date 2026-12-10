@@ -76,7 +76,7 @@ export default function Hero() {
               {/* Eyebrow */}
               <motion.div variants={itemVariants} className="mb-6">
                 <span className="label-mono px-4 py-2 bg-white/5 border border-white/10 rounded-full text-gray-300 shadow-sm backdrop-blur-md">
-                  // B.SC. CSE · AIUB · 2026
+                  {portfolioData.hero.eyebrow}
                 </span>
               </motion.div>
 
@@ -86,7 +86,7 @@ export default function Hero() {
                 className="font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-400"
                 style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', lineHeight: '1.1' }}
               >
-                Miraj Hossain
+                {portfolioData.hero.name}
               </motion.h1>
 
               {/* Title */}
@@ -94,7 +94,7 @@ export default function Hero() {
                 variants={itemVariants}
                 className="text-lg md:text-2xl font-semibold text-gray-200 mb-6"
               >
-                AI Engineer | Software Engineer & Full-Stack Web Developer
+                {portfolioData.hero.title}
               </motion.h2>
 
               {/* Intro */}
@@ -102,7 +102,7 @@ export default function Hero() {
                 variants={itemVariants}
                 className="text-sm md:text-base text-gray-400 max-w-xl mb-10 leading-relaxed mx-auto"
               >
-                Computer Science & Engineering graduate focused on clean, secure backend code and deep learning at the edge.
+                {portfolioData.hero.intro}
               </motion.p>
 
               {/* Buttons */}
@@ -111,7 +111,7 @@ export default function Hero() {
                   View Projects
                 </a>
                 <a href={portfolioData.about.resumeLink} target="_blank" rel="noopener noreferrer" className="btn-ghost w-full sm:w-auto">
-                  Download CV
+                  View CV
                 </a>
               </motion.div>
 
@@ -151,16 +151,17 @@ export default function Hero() {
           transition={{ delay: 1.5, duration: 1 }}
           className="mt-12 z-10 hidden lg:flex"
         >
-          <a href="#about" className="flex items-center justify-center w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors group relative shadow-lg backdrop-blur-md">
-            <ChevronDown className="w-5 h-5 text-gray-400 group-hover:text-white animate-bounce" />
+          <a href="#about" aria-label="Scroll to About section" className="flex items-center justify-center w-12 h-12 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition-colors group relative shadow-lg backdrop-blur-md">
+            <ChevronDown className="w-5 h-5 text-gray-400 group-hover:text-white animate-bounce" aria-hidden="true" />
           </a>
         </motion.div>
       </div>
 
       {/* Tech Marquee */}
       <div className="absolute bottom-2 left-0 w-full py-2 overflow-hidden z-20 pointer-events-none bg-transparent">
-        <div className="flex w-[200%] animate-marquee hover:[animation-play-state:paused] items-center pointer-events-auto">
-          {[...uniqueTechStack, ...uniqueTechStack, ...uniqueTechStack].map((tech, idx) => {
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused] items-center pointer-events-auto" aria-hidden="true">
+          {/* 4 identical copies: translateX(-50%) moves exactly two copies, so the loop has no visible jump */}
+          {[...uniqueTechStack, ...uniqueTechStack, ...uniqueTechStack, ...uniqueTechStack].map((tech, idx) => {
             const Icon = techIcons[tech] || Cpu;
             return (
               <div key={idx} className="flex items-center justify-center px-2.5">

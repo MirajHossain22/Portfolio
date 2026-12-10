@@ -6,7 +6,7 @@ import Quote from '../components/Quote';
 
 export default function Education() {
   return (
-    <section id="education" className="py-16 sm:py-24 px-4 sm:px-6 relative z-10 min-h-screen">
+    <section id="education" className="py-16 sm:py-24 px-4 sm:px-6 relative z-10 min-h-screen overflow-x-clip">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}

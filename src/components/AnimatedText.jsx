@@ -39,8 +39,9 @@ export default function AnimatedText({ text, className = '' }) {
     <p
       ref={paragraphRef}
       className={`${className} [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]`}
-      aria-label={text}
     >
+      {/* Screen readers read this plain copy; the animated letters below are hidden from them */}
+      <span className="sr-only">{text}</span>
       {words.map((wordObj, wordIndex) => (
         <span
           key={`${wordObj.word}-${wordIndex}`}

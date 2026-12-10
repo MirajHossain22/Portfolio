@@ -1,4 +1,3 @@
-import mirajPhoto from '../assets/cv-photo.png';
 import agribotImage from '../assets/agribot.jpg';
 import ecoriseImage from '../assets/ecorise.png';
 import pharmacyImage from '../assets/pharmacy.webp';
@@ -16,15 +15,10 @@ export const portfolioData = {
     name: "Miraj Hossain",
     title: "AI Engineer | Software Engineer & Full-Stack Web Developer",
     intro: "Computer Science & Engineering graduate focused on clean, secure backend code and deep learning at the edge.",
-    portrait: {
-      image: mirajPhoto,
-      fallbackInitials: 'MH',
-      chip1: 'OPEN TO INTERNSHIPS',
-      chip2: 'Hello World 😊'
-    }
+    eyebrow: "// B.SC. CSE · AIUB · 2026"
   },
   about: {
-    summary: "Computer Science & Engineering graduate (AI & Information Systems). I build full-stack web applications with React, PHP, and MySQL, including REST APIs, secure authentication, and role-based access control. I also deploy low-latency deep learning models on edge hardware using Python and OpenCV. Comfortable with Git, Linux, and Node.js, and eager to write clean, testable, secure backend code.",
+    summary: "Computer Science & Engineering graduate (AI & Information Systems). I build full-stack web applications with React, PHP, and MySQL, including REST APIs, secure authentication, and role-based access control. I also deploy low-latency deep learning models on edge hardware using Python and OpenCV. Let's build something incredible together!",
     location: "Gazipur, Dhaka, Bangladesh",
     resumeLink: "https://drive.google.com/drive/folders/17uxft1zhf8BcaeIwHOGoMFIInVTqNrrI?usp=sharing"
   },
@@ -121,7 +115,8 @@ export const portfolioData = {
       imageAlt: "Samsung Phone Query and Review System dashboard interface",
       imagePosition: "top",
       github: "https://github.com/MirajHossain22/Samsung-Phone-Query-and-Review-System.git",
-      demo: "https://samsung-phone-query-and-review-system.onrender.com"
+      demo: "https://samsung-phone-query-and-review-system.onrender.com",
+      demoNote: "Hosted on a free tier: the first load can take up to a minute while the server wakes up."
     },
     {
       id: 6,
@@ -144,7 +139,8 @@ export const portfolioData = {
       imageAlt: "F-Commerce Order Desk project dashboard",
       imagePosition: "top",
       github: "https://github.com/MirajHossain22/Fcommerce-order-extractor",
-      demo: "https://fcommerce-order-extractor.onrender.com/"
+      demo: "https://fcommerce-order-extractor.onrender.com/",
+      demoNote: "Hosted on a free tier: the first load can take up to a minute while the server wakes up."
     },
     {
       id: 8,

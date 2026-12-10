@@ -3,16 +3,18 @@ import { motion } from 'framer-motion';
 import { MapPin, GraduationCap, Briefcase, Code2, BookOpen, Languages, Download } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import AnimatedText from '../components/AnimatedText';
+// Self-hosted copies (were hotlinked from an external figma.site page)
+import moonImage from '../assets/about-moon.webp';
+import smileyImage from '../assets/about-smiley.webp';
+import legoImage from '../assets/about-lego.webp';
+import cursorImage from '../assets/about-cursor.webp';
 
-export const ABOUT_DECORATIVE_ASSETS = {
-  moon: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png',
-  object3d: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png',
-  lego: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png',
-  group3d: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png',
+const ABOUT_DECORATIVE_ASSETS = {
+  moon: moonImage,
+  object3d: smileyImage,
+  lego: legoImage,
+  group3d: cursorImage,
 };
-
-const ABOUT_PARAGRAPH =
-  "Computer Science & Engineering graduate (AI & Information Systems). I build full-stack web applications with React, PHP, and MySQL, including REST APIs, secure authentication, and role-based access control. I also deploy low-latency deep learning models on edge hardware using Python and OpenCV. Let's build something incredible together!";
 
 const smallTiles = [
   { icon: MapPin, label: "Location", value: "Gazipur, Dhaka", color: "text-red-400", r: -20 },
@@ -24,19 +26,6 @@ const smallTiles = [
 ];
 
 export default function About() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.08 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
-  };
-
   return (
     <section
       id="about"
@@ -52,7 +41,7 @@ export default function About() {
       >
         <img
           src={ABOUT_DECORATIVE_ASSETS.moon}
-          alt="3D Glass Moon"
+          alt=""
           loading="lazy"
           decoding="async"
           className="about-float w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(0,210,255,0.45)]"
@@ -70,7 +59,7 @@ export default function About() {
       >
         <img
           src={ABOUT_DECORATIVE_ASSETS.lego}
-          alt="3D Glass Lego"
+          alt=""
           loading="lazy"
           decoding="async"
           className="about-float w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(182,0,168,0.5)]"
@@ -88,7 +77,7 @@ export default function About() {
       >
         <img
           src={ABOUT_DECORATIVE_ASSETS.object3d}
-          alt="3D Glass Smiley"
+          alt=""
           loading="lazy"
           decoding="async"
           className="about-float w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(124,58,237,0.5)]"
@@ -106,7 +95,7 @@ export default function About() {
       >
         <img
           src={ABOUT_DECORATIVE_ASSETS.group3d}
-          alt="3D Glass Cursor"
+          alt=""
           loading="lazy"
           decoding="async"
           className="about-float w-full h-auto block object-contain drop-shadow-[0_0_30px_rgba(0,229,255,0.45)]"
@@ -131,7 +120,7 @@ export default function About() {
         {/* Frosted Dark Glass Card for guaranteed 100% text readability */}
         <div className="relative max-w-[680px] w-full px-6 py-6 sm:px-8 sm:py-8 rounded-3xl bg-[#0A0A12]/80 backdrop-blur-lg border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
           <AnimatedText
-            text={ABOUT_PARAGRAPH}
+            text={portfolioData.about.summary}
             className="text-white font-medium text-center leading-relaxed text-[clamp(1rem,2vw,1.25rem)]"
           />
         </div>
@@ -156,8 +145,8 @@ export default function About() {
             rel="noopener noreferrer"
             className="btn-ghost !rounded-full !py-3.5 !px-8 text-xs sm:text-sm uppercase tracking-widest font-mono flex items-center gap-2"
           >
-            <Download className="w-4 h-4" />
-            Download CV
+            <Download className="w-4 h-4" aria-hidden="true" />
+            View CV
           </a>
         </motion.div>
       </div>

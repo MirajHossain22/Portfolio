@@ -133,7 +133,7 @@ export default function PortraitCard() {
   }, []);
 
   return (
-    <div ref={stageRef} className="portrait-scene" aria-label="Portrait of Miraj Hossain with orbiting AI and software objects">
+    <div ref={stageRef} className="portrait-scene">
       <div className="portrait-slide-card" aria-hidden="true">
         <div className="portrait-slide-content">
           <span className="portrait-slide-word">AI</span>

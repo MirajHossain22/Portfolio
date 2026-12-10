@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { portfolioData } from '../data/portfolio';
 
@@ -14,6 +14,24 @@ const navLinks = [
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState('');
   const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef(null);
+
+  // Mobile menu: lock page scroll behind it, close on Escape, return focus to the toggle.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -117,9 +135,13 @@ export default function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button 
+            ref={toggleRef}
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
             className="md:hidden w-11 h-11 rounded-full bg-[#28282a] text-white flex items-center justify-center shadow-md shrink-0 focus-visible:outline-none hover:bg-[#323234] transition-colors"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
           >
             {isOpen ? (
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -134,6 +156,7 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -179,7 +202,7 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 className="btn-primary mt-2 sm:mt-4 text-base sm:text-lg px-7 sm:px-8 py-3 sm:py-4"
               >
-                Download Resume
+                View Resume
               </motion.a>
             </motion.div>
           </motion.div>

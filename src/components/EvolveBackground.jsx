@@ -35,6 +35,8 @@ export default function EvolveBackground() {
         muted
         loop
         playsInline
+        preload="auto"
+        poster="/evolve-poster.jpg"
         className="absolute inset-0 w-full h-full object-cover pointer-events-none"
       >
         <source src="/evolve-bg.mp4" type="video/mp4" />

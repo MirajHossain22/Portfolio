@@ -3,6 +3,8 @@ import { ArrowUp, ArrowUpRight, Rocket } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 import Quote from './Quote';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -19,7 +21,7 @@ export default function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-400 text-sm">
-            &copy; {new Date().getFullYear()} Miraj Hossain. All rights reserved.
+            &copy; {CURRENT_YEAR} Miraj Hossain. All rights reserved.
           </p>
 
           {startup && (

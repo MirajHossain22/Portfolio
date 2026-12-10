@@ -26,9 +26,21 @@ export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const containerRef = useRef(null);
+  const modalRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const lastTriggerRef = useRef(null);
 
-  const filteredProjects = [...portfolioData.projects]
-    .sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id))
+  const sortedProjects = [...portfolioData.projects]
+    .sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
+  // Numbers stay tied to the project (from the "All" order), so filtering doesn't renumber cards.
+  const projectNumbers = Object.fromEntries(sortedProjects.map((p, i) => [p.id, i + 1]));
+
+  const openProject = (project) => {
+    lastTriggerRef.current = document.activeElement;
+    setSelectedProject(project);
+  };
+
+  const filteredProjects = sortedProjects
     .filter(project => {
       if (activeFilter === 'All') return true;
       return projectCategoryMap[project.id]?.includes(activeFilter);
@@ -39,23 +51,42 @@ export default function Projects() {
     offset: ['start start', 'end end'],
   });
 
-  // Handle Escape key for modal
+  // Dialog behaviour: lock page scroll, move focus in, trap Tab, close on Escape, restore focus on close.
   useEffect(() => {
+    if (!selectedProject) return undefined;
+
+    // '' (not 'auto') so the stylesheet's overflow-x: hidden on <body> keeps working afterwards
+    document.body.style.overflow = 'hidden';
+    const focusTimer = requestAnimationFrame(() => closeButtonRef.current?.focus());
+
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedProject(null);
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+        return;
+      }
+      if (e.key !== 'Tab' || !modalRef.current) return;
+      const focusables = [...modalRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])'
+      )];
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !modalRef.current.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !modalRef.current.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
 
-  // Lock body scroll when modal is open
-  useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
-    return () => { document.body.style.overflow = 'auto'; };
+    return () => {
+      cancelAnimationFrame(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+      lastTriggerRef.current?.focus?.({ preventScroll: true });
+    };
   }, [selectedProject]);
 
   return (
@@ -81,6 +112,8 @@ export default function Projects() {
             {filters.map((filter) => (
               <button
                 key={filter}
+                type="button"
+                aria-pressed={activeFilter === filter}
                 onClick={() => setActiveFilter(filter)}
                 className={`px-6 py-2 rounded-full font-medium transition-all duration-300 cursor-pointer ${
                   activeFilter === filter 
@@ -101,9 +134,10 @@ export default function Projects() {
               key={project.id}
               project={project}
               index={index}
+              number={projectNumbers[project.id]}
               totalCards={filteredProjects.length}
               progress={scrollYProgress}
-              onSelectProject={setSelectedProject}
+              onSelectProject={openProject}
             />
           ))}
         </div>
@@ -121,6 +155,10 @@ export default function Projects() {
               className="absolute inset-0 bg-[#0A0A0F]/85 backdrop-blur-md cursor-pointer"
             />
             <motion.div
+              ref={modalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="project-modal-title"
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -128,6 +166,8 @@ export default function Projects() {
               className="glass relative w-full max-w-4xl max-h-[94dvh] sm:max-h-[90vh] overflow-y-auto flex flex-col bg-[#0A0A0F]/95 border border-white/20 shadow-2xl z-10 rounded-[32px]"
             >
               <button 
+                ref={closeButtonRef}
+                type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
                 className="absolute top-4 right-4 p-2 bg-[#0A0A0F]/60 backdrop-blur-md rounded-full border border-white/15 hover:bg-white/20 transition-colors z-20 cursor-pointer"
@@ -156,7 +196,7 @@ export default function Projects() {
                 <div className="flex items-center gap-2 text-xs sm:text-sm uppercase tracking-widest text-[#00e5ff] font-mono mb-3">
                   <span>{projectCategoryMap[selectedProject.id]?.join(' · ') || 'ENGINEERING'}</span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-5 sm:mb-6 pr-8">{selectedProject.title}</h3>
+                <h3 id="project-modal-title" className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-5 sm:mb-6 pr-8">{selectedProject.title}</h3>
                 
                 {!selectedProject.role && (
                   <div className="flex flex-wrap gap-2 mb-8">
@@ -245,6 +285,9 @@ export default function Projects() {
                         GitHub Source
                       </a>
                     )}
+                    {selectedProject.demoNote && hasProjectLink(selectedProject.demo) && (
+                      <p className="w-full text-xs text-gray-400 font-mono">{selectedProject.demoNote}</p>
+                    )}
                   </div>
                 )}
               </div>
@@ -259,6 +302,7 @@ export default function Projects() {
 function StickyProjectCard({
   project,
   index,
+  number,
   totalCards,
   progress,
   onSelectProject,
@@ -266,7 +310,7 @@ function StickyProjectCard({
   const targetScale = Math.max(0.88, 1 - (totalCards - 1 - index) * 0.025);
   const rangeStart = totalCards > 1 ? index / totalCards : 0;
   const scale = useTransform(progress, [rangeStart, 1], [1, targetScale]);
-  const formattedNumber = String(index + 1).padStart(2, '0');
+  const formattedNumber = String(number ?? index + 1).padStart(2, '0');
   const cardRef = useRef(null);
   const cardInView = useInView(cardRef, { margin: '200px' });
   const categoryLabel = projectCategoryMap[project.id]?.join(' · ') || 'ENGINEERING';
